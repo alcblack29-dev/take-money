@@ -1,13 +1,24 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TAKE MONEY</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f1f5f9;font-family:Arial,sans-serif;color:#172554;padding-bottom:85px}
-header{background:#1769E0;color:white;padding:22px;border-radius:0 0 22px 22px}
+body{
+ margin:0;background:#f1f5f9;
+ font-family:Arial,sans-serif;color:#172554;
+ padding-bottom:85px
+}
+header{
+ background:#1769E0;color:white;padding:22px;
+ border-radius:0 0 22px 22px
+}
 header h2{margin:0 0 20px}
 .balance{font-size:34px;font-weight:bold;margin:8px 0}
 .stats{display:flex;gap:12px}
@@ -16,21 +27,70 @@ main{padding:18px}
 .page{display:none}
 .page.active{display:block}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card,.panel{background:white;padding:18px;border-radius:15px;box-shadow:0 2px 8px #0001}
+.card,.panel{
+ background:white;padding:18px;border-radius:15px;
+ box-shadow:0 2px 8px #0001
+}
 .card{text-align:center;font-weight:bold;cursor:pointer}
 .card span{display:block;font-size:29px;margin-bottom:8px}
 .panel{margin:12px 0}
-button{border:0;background:#1769E0;color:white;padding:13px;border-radius:10px;font-weight:bold;width:100%;margin:7px 0;cursor:pointer}
-input{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;margin:8px 0}
+button{
+ border:0;background:#1769E0;color:white;padding:13px;
+ border-radius:10px;font-weight:bold;width:100%;
+ margin:7px 0;cursor:pointer
+}
+input{
+ width:100%;padding:13px;border:1px solid #ddd;
+ border-radius:10px;margin:8px 0
+}
 .paygrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .bkash{background:#D81B60}
 .nagad{background:#E53935}
-footer{position:fixed;bottom:0;left:0;width:100%;background:white;display:flex;justify-content:space-around;padding:10px 4px;box-shadow:0 -3px 12px #0001}
-.nav-item{display:flex;flex-direction:column;align-items:center;gap:5px;color:#64748b;text-decoration:none;font-size:12px;flex:1}
-.nav-item span{font-size:23px}
+
+.profile-top{text-align:center;padding:20px}
+.profile-photo{
+ width:100px;height:100px;border-radius:50%;
+ object-fit:cover;border:4px solid #1769E0;
+ background:#e2e8f0
+}
+.profile-name{font-size:22px;font-weight:bold;margin:12px 0 5px}
+.profile-username{color:#64748b;margin:5px}
+.profile-status{
+ display:inline-block;background:#dcfce7;color:#15803d;
+ padding:6px 14px;border-radius:20px;font-size:12px;
+ font-weight:bold;margin-top:10px
+}
+.info-row{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;padding:14px 0;
+ border-bottom:1px solid #e2e8f0
+}
+.info-row:last-child{border-bottom:0}
+.info-label{color:#64748b;font-size:13px}
+.info-value{
+ font-weight:bold;font-size:13px;
+ text-align:right;overflow-wrap:anywhere
+}
+footer{
+ position:fixed;bottom:0;left:0;width:100%;
+ background:white;display:flex;justify-content:space-around;
+ padding:10px 2px;box-shadow:0 -3px 12px #0001;z-index:100
+}
+.nav-item{
+ display:flex;flex-direction:column;align-items:center;
+ gap:5px;color:#64748b;text-decoration:none;
+ font-size:10px;flex:1;min-width:0
+}
+.nav-item span{font-size:20px}
 .nav-item.active{color:#1769E0}
+@media(max-width:350px){
+ .nav-item{font-size:9px}
+ .nav-item span{font-size:18px}
+ .info-value{font-size:11px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -86,14 +146,74 @@ footer{position:fixed;bottom:0;left:0;width:100%;background:white;display:flex;j
 <div class="panel">No transactions yet.</div>
 </section>
 
+<!-- TELEGRAM PROFILE -->
 <section id="profile" class="page">
+
 <h3>MY PROFILE</h3>
-<div class="panel">
-<h2>👤 USER PROFILE</h2>
-<p>Telegram User</p>
-<p>Account Information</p>
-<p>Help & Support</p>
+
+<div class="panel profile-top">
+
+<img id="tgPhoto"
+class="profile-photo"
+src="https://placehold.co/100x100?text=User"
+alt="Telegram Profile Photo">
+
+<div class="profile-name" id="tgName">
+Telegram User
 </div>
+
+<p class="profile-username" id="tgUsername">
+Telegram username
+</p>
+
+<div class="profile-status" id="accountStatus">
+Checking Account...
+</div>
+
+</div>
+
+<div class="panel">
+
+<h3>👤 ACCOUNT INFORMATION</h3>
+
+<div class="info-row">
+<span class="info-label">Full Name</span>
+<span class="info-value" id="tgFullName">Loading...</span>
+</div>
+
+<div class="info-row">
+<span class="info-label">Telegram User ID</span>
+<span class="info-value" id="tgId">Loading...</span>
+</div>
+
+<div class="info-row">
+<span class="info-label">Telegram Username</span>
+<span class="info-value" id="tgUser">@username</span>
+</div>
+
+<div class="info-row">
+<span class="info-label">Referral ID</span>
+<span class="info-value" id="referralId">Not assigned</span>
+</div>
+
+<div class="info-row">
+<span class="info-label">Account Status</span>
+<span class="info-value" id="profileStatus">Not verified</span>
+</div>
+
+<div class="info-row">
+<span class="info-label">Joined Date</span>
+<span class="info-value" id="joinedDate">Pending registration</span>
+</div>
+
+</div>
+
+<div class="panel">
+<h3>⚙️ ACCOUNT SETTINGS</h3>
+<p>Help & Support</p>
+<p>TAKE MONEY</p>
+</div>
+
 </section>
 
 <section id="referral" class="page">
@@ -106,6 +226,7 @@ footer{position:fixed;bottom:0;left:0;width:100%;background:white;display:flex;j
 <div class="panel">
 <h3>৳130 PER VERIFIED REFERRAL</h3>
 <p>Verified Friends: 0</p>
+<p>Required Referrals: 17</p>
 </div>
 </section>
 
@@ -133,38 +254,159 @@ footer{position:fixed;bottom:0;left:0;width:100%;background:white;display:flex;j
 
 </main>
 
+<!-- BOTTOM NAVIGATION -->
 <footer>
-<a class="nav-item active" href="#" onclick="showPage('home',this);return false"><span>🏠</span>Home</a>
-<a class="nav-item" href="#" onclick="showPage('task',this);return false"><span>📋</span>Task</a>
-<a class="nav-item" href="#" onclick="showPage('wallet',this);return false"><span>👛</span>Wallet</a>
-<a class="nav-item" href="#" onclick="showPage('profile',this);return false"><span>👤</span>Profile</a>
+
+<a class="nav-item active" href="#"
+onclick="showPage('home',this);return false">
+<span>🏠</span>Home</a>
+
+<a class="nav-item" href="#"
+onclick="showPage('task',this);return false">
+<span>📋</span>Task</a>
+
+<a class="nav-item" href="#"
+onclick="showPage('wallet',this);return false">
+<span>👛</span>Wallet</a>
+
+<a class="nav-item" href="#"
+onclick="showPage('referral',this);return false">
+<span>👥</span>Referral</a>
+
+<a class="nav-item" href="#"
+onclick="showPage('withdraw',this);return false">
+<span>💳</span>Withdraw</a>
+
+<a class="nav-item" href="#"
+onclick="showPage('profile',this);return false">
+<span>👤</span>Profile</a>
+
 </footer>
 
 <script>
+
 let selectedMethod="";
+
 function showPage(id,el){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+
+document.querySelectorAll('.page')
+.forEach(p=>p.classList.remove('active'));
+
 document.getElementById(id).classList.add('active');
-document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
-if(el)el.classList.add('active');
-else if(id==='home')document.querySelector('.nav-item').classList.add('active');
+
+document.querySelectorAll('.nav-item')
+.forEach(n=>n.classList.remove('active'));
+
+if(el){
+el.classList.add('active');
+}else{
+document.querySelectorAll('.nav-item')
+.forEach(n=>{
+if(n.getAttribute('onclick').includes("'"+id+"'")){
+n.classList.add('active');
+}
+});
+}
+
 window.scrollTo(0,0);
 }
+
+// TELEGRAM USER INFORMATION
+
+function loadTelegramProfile(){
+
+const tg=window.Telegram?.WebApp;
+
+if(!tg){
+document.getElementById('tgId').innerText=
+'Open inside Telegram';
+document.getElementById('accountStatus').innerText=
+'Telegram Required';
+return;
+}
+
+tg.ready();
+tg.expand();
+
+const user=tg.initDataUnsafe?.user;
+
+if(!user){
+document.getElementById('tgId').innerText=
+'User not available';
+document.getElementById('accountStatus').innerText=
+'Not Connected';
+return;
+}
+
+const fullName=[
+user.first_name,
+user.last_name
+].filter(Boolean).join(' ');
+
+document.getElementById('tgName').innerText=
+fullName || 'Telegram User';
+
+document.getElementById('tgFullName').innerText=
+fullName || 'Not available';
+
+document.getElementById('tgId').innerText=
+user.id;
+
+document.getElementById('tgUsername').innerText=
+user.username ? '@'+user.username : 'Username not set';
+
+document.getElementById('tgUser').innerText=
+user.username ? '@'+user.username : 'Not set';
+
+if(user.photo_url){
+document.getElementById('tgPhoto').src=user.photo_url;
+}
+
+document.getElementById('accountStatus').innerText=
+'Telegram Connected';
+
+document.getElementById('profileStatus').innerText=
+'Pending server verification';
+
+// Referral ID and Joined Date will be supplied
+// by the backend after registration.
+
+}
+
+loadTelegramProfile();
+
 function choose(method){
 selectedMethod=method;
-document.getElementById('method').innerText='Selected: '+method;
+document.getElementById('method').innerText=
+'Selected: '+method;
 }
+
 function requestWithdraw(){
+
 let phone=document.getElementById('phone').value;
 let amount=Number(document.getElementById('amount').value);
 let msg=document.getElementById('message');
-if(!selectedMethod){msg.innerText='Select bKash or Nagad';return;}
-if(!/^01[0-9]{9}$/.test(phone)){msg.innerText='Enter a valid phone number';return;}
-if(amount<1700){msg.innerText='Minimum withdrawal is ৳1,700';return;}
-msg.innerText='Demo only: Backend and referral verification are not connected.';
+
+if(!selectedMethod){
+msg.innerText='Select bKash or Nagad';
+return;
 }
+
+if(!/^01[0-9]{9}$/.test(phone)){
+msg.innerText='Enter a valid phone number';
+return;
+}
+
+if(amount<1700){
+msg.innerText='Minimum withdrawal is ৳1,700';
+return;
+}
+
+msg.innerText=
+'Backend and referral verification are not connected.';
+}
+
 </script>
+
 </body>
 </html>
-
-HTML
