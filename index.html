@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TAKE MONEY</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;font-family:Arial,sans-serif;color:#172554;padding-bottom:85px}
+header{background:#1769E0;color:white;padding:22px;border-radius:0 0 22px 22px}
+header h2{margin:0 0 20px}
+.balance{font-size:34px;font-weight:bold;margin:8px 0}
+.stats{display:flex;gap:12px}
+.stat{background:#ffffff25;padding:14px;border-radius:12px;flex:1}
+main{padding:18px}
+.page{display:none}
+.page.active{display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card,.panel{background:white;padding:18px;border-radius:15px;box-shadow:0 2px 8px #0001}
+.card{text-align:center;font-weight:bold;cursor:pointer}
+.card span{display:block;font-size:29px;margin-bottom:8px}
+.panel{margin:12px 0}
+button{border:0;background:#1769E0;color:white;padding:13px;border-radius:10px;font-weight:bold;width:100%;margin:7px 0;cursor:pointer}
+input{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;margin:8px 0}
+.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bkash{background:#D81B60}
+.nagad{background:#E53935}
+footer{position:fixed;bottom:0;left:0;width:100%;background:white;display:flex;justify-content:space-around;padding:10px 4px;box-shadow:0 -3px 12px #0001}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:5px;color:#64748b;text-decoration:none;font-size:12px;flex:1}
+.nav-item span{font-size:23px}
+.nav-item.active{color:#1769E0}
+</style>
+</head>
+<body>
+
+<header>
+<h2>💎 TAKE MONEY</h2>
+<p>AVAILABLE BALANCE</p>
+<div class="balance">৳ 0.00</div>
+<div class="stats">
+<div class="stat">Total Earnings<br>৳ 0</div>
+<div class="stat">Total Withdraw<br>৳ 0</div>
+</div>
+</header>
+
+<main>
+
+<section id="home" class="page active">
+<h3>QUICK MENU</h3>
+<div class="grid">
+<div class="card" onclick="showPage('task')"><span>▶️</span>Video Ads</div>
+<div class="card" onclick="showPage('task')"><span>📋</span>Daily Task</div>
+<div class="card" onclick="showPage('referral')"><span>👥</span>Referral</div>
+<div class="card" onclick="showPage('wallet')"><span>💰</span>Wallet</div>
+<div class="card" onclick="showPage('withdraw')"><span>💳</span>Withdraw</div>
+<div class="card" onclick="showPage('profile')"><span>👤</span>Profile</div>
+</div>
+<h3>WELCOME TO TAKE MONEY</h3>
+<p>Welcome to your earning app.</p>
+</section>
+
+<section id="task" class="page">
+<h3>DAILY TASK</h3>
+<div class="panel">
+<h2>22 VIDEO ADS</h2>
+<p>Watch videos and complete valid views.</p>
+<button>WATCH NOW</button>
+</div>
+<div class="panel">
+<h3>TODAY'S PROGRESS</h3>
+<p>Completed: 0 / 22</p>
+<p>Remaining: 22</p>
+</div>
+</section>
+
+<section id="wallet" class="page">
+<h3>MY WALLET</h3>
+<div class="panel">
+<p>AVAILABLE BALANCE</p>
+<h2>৳ 0.00</h2>
+<p>Total Earnings: ৳ 0</p>
+<p>Total Withdraw: ৳ 0</p>
+<button onclick="showPage('withdraw')">💳 WITHDRAW MONEY</button>
+</div>
+<h3>TRANSACTION HISTORY</h3>
+<div class="panel">No transactions yet.</div>
+</section>
+
+<section id="profile" class="page">
+<h3>MY PROFILE</h3>
+<div class="panel">
+<h2>👤 USER PROFILE</h2>
+<p>Telegram User</p>
+<p>Account Information</p>
+<p>Help & Support</p>
+</div>
+</section>
+
+<section id="referral" class="page">
+<h3>REFERRAL</h3>
+<div class="panel">
+<p>YOUR REFERRAL LINK</p>
+<p>Telegram referral link will appear here.</p>
+<button>COPY LINK</button>
+</div>
+<div class="panel">
+<h3>৳130 PER VERIFIED REFERRAL</h3>
+<p>Verified Friends: 0</p>
+</div>
+</section>
+
+<section id="withdraw" class="page">
+<h3>💳 WITHDRAW MONEY</h3>
+<div class="panel">
+<h3>SELECT PAYMENT METHOD</h3>
+<div class="paygrid">
+<button class="bkash" onclick="choose('bKash')">💗 bKash</button>
+<button class="nagad" onclick="choose('Nagad')">🟠 Nagad</button>
+</div>
+<p id="method">No payment method selected</p>
+<label>ACCOUNT NUMBER</label>
+<input id="phone" placeholder="01XXXXXXXXX" type="tel">
+<label>WITHDRAW AMOUNT (৳)</label>
+<input id="amount" type="number" placeholder="Minimum 1700">
+<button onclick="requestWithdraw()">SUBMIT REQUEST</button>
+<p id="message"></p>
+<hr>
+<p>Minimum Withdraw: ৳1,700</p>
+<p>Required Verified Referrals: 17</p>
+<p>Admin approval required.</p>
+</div>
+</section>
+
+</main>
+
+<footer>
+<a class="nav-item active" href="#" onclick="showPage('home',this);return false"><span>🏠</span>Home</a>
+<a class="nav-item" href="#" onclick="showPage('task',this);return false"><span>📋</span>Task</a>
+<a class="nav-item" href="#" onclick="showPage('wallet',this);return false"><span>👛</span>Wallet</a>
+<a class="nav-item" href="#" onclick="showPage('profile',this);return false"><span>👤</span>Profile</a>
+</footer>
+
+<script>
+let selectedMethod="";
+function showPage(id,el){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+if(el)el.classList.add('active');
+else if(id==='home')document.querySelector('.nav-item').classList.add('active');
+window.scrollTo(0,0);
+}
+function choose(method){
+selectedMethod=method;
+document.getElementById('method').innerText='Selected: '+method;
+}
+function requestWithdraw(){
+let phone=document.getElementById('phone').value;
+let amount=Number(document.getElementById('amount').value);
+let msg=document.getElementById('message');
+if(!selectedMethod){msg.innerText='Select bKash or Nagad';return;}
+if(!/^01[0-9]{9}$/.test(phone)){msg.innerText='Enter a valid phone number';return;}
+if(amount<1700){msg.innerText='Minimum withdrawal is ৳1,700';return;}
+msg.innerText='Demo only: Backend and referral verification are not connected.';
+}
+</script>
+</body>
+</html>
+
+HTML
